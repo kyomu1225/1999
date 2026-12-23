@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重返未來：1999 — 咖啡廳 16 型人格測驗</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            walnut: '#1c1612',
+            forest: '#16231e',
+            forestLight: '#21332c',
+            parchment: '#f3ebd8',
+            parchmentDark: '#e4d6b7',
+            brass: '#c8a96a',
+            brassLight: '#e3c88d',
+            brassDark: '#9a7d43',
+            ink: '#2d2219',
+            inkMuted: '#5e4b3c',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 背景與復古紙張質感 */
+    body {
+      background-color: #141d19;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(200, 169, 106, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(200, 169, 106, 0.06) 0%, transparent 40%),
+        linear-gradient(135deg, #121a16 0%, #1c1612 50%, #141d19 100%);
+      color: #f3ebd8;
+      min-height: 100vh;
+    }
+
+    .parchment-card {
+      background-color: #f3ebd8;
+      background-image:
+        radial-gradient(rgba(154, 125, 67, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(228, 214, 183, 0.45) 100%);
+      background-size: 20px 20px, 100% 100%;
+      color: #2d2219;
+      border: 2px solid #c8a96a;
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 4px rgba(200, 169, 106, 0.25),
+        inset 0 0 30px rgba(154, 125, 67, 0.12);
+    }
+
+    .dark-salon-card {
+      background-color: rgba(28, 22, 18, 0.85);
+      border: 1.5px solid #c8a96a;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 3px rgba(200, 169, 106, 0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    .brass-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #c8a96a 50%, transparent 100%);
+    }
+
+    .btn-brass {
+      background: linear-gradient(135deg, #c8a96a 0%, #9a7d43 100%);
+      color: #1c1612;
+      border: 1px solid #e3c88d;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-brass:hover {
+      background: linear-gradient(135deg, #e3c88d 0%, #c8a96a 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(200, 169, 106, 0.3);
+    }
+
+    .btn-outline-brass {
+      background: transparent;
+      color: #e3c88d;
+      border: 1.5px solid #c8a96a;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-brass:hover {
+      background: rgba(200, 169, 106, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .option-card {
+      background: rgba(255, 250, 240, 0.72);
+      border: 1.5px solid #c8a96a;
+      color: #2d2219;
+      transition: all 0.2s ease;
+    }
+
+    .option-card:hover {
+      background: #fffaf0;
+      border-color: #9a7d43;
+      box-shadow: 0 8px 20px rgba(154, 125, 67, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .option-card.selected {
+      background: #21332c;
+      color: #f3ebd8;
+      border-color: #e3c88d;
+      box-shadow: 0 8px 20px rgba(22, 35, 30, 0.35);
+    }
+
+    /* 淡入動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 角落裝飾菱形 */
+    .corner-ornament {
+      position: relative;
+    }
+    .corner-ornament::before,
+    .corner-ornament::after {
+      content: '✦';
+      position: absolute;
+      color: #c8a96a;
+      font-size: 0.75rem;
+      line-height: 1;
+      opacity: 0.85;
+    }
+    .corner-ornament::before {
+      top: 10px;
+      left: 12px;
+    }
+    .corner-ornament::after {
+      top: 10px;
+      right: 12px;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1c1612;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9a7d43;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brass/30 selection:text-parchment">
+  <!-- 頂部簡潔導覽列 -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
+    <button
+      onclick="navigateTo('home')"
+      class="flex items-center gap-2 text-brassLight hover:text-parchment transition-colors text-sm font-serif tracking-wider"
+      aria-label="返回首頁"
+    >
+      <span class="text-lg">❖</span>
+      <span class="hidden sm:inline">重返未來：1999 咖啡廳沙龍</span>
+      <span class="sm:hidden">返回首頁</span>
+    </button>
+    <button
+      onclick="navigateTo('host')"
+      class="text-xs sm:text-sm px-3 py-1.5 rounded-full border border-brass/60 text-brassLight hover:bg-brass/15 transition-colors flex items-center gap-1.5"
+    >
+      <span>☕</span>
+      <span>主持人看板</span>
+      <span
+        id="header-count-badge"
+        class="ml-0.5 px-1.5 py-0.2 rounded-full bg-brass text-walnut font-bold text-xs"
+      >0</span>
+    </button>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="w-full max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- ==================== 1. 首頁 (歡迎畫面) ==================== -->
+    <section id="view-home" class="animate-fade-up">
+      <div class="parchment-card corner-ornament rounded-2xl px-6 py-10 sm:px-12 sm:py-14 text-center">
+        <p class="font-display text-xs sm:text-sm tracking-[0.28em] text-brassDark uppercase mb-3">
+          Reverse: 1999 · Salon Divination
+        </p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-black text-ink leading-snug tracking-wide">
+          重返未來：1999<br />
+          <span class="text-2xl sm:text-3xl text-forestLight">咖啡廳 16 型人格測驗</span>
+        </h1>
+
+        <div class="brass-divider my-6 max-w-xs mx-auto"></div>
+
+        <!-- 復古沙龍徽章 SVG -->
+        <div class="flex justify-center my-5">
+          <svg class="w-20 h-20 text-brassDark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="50" cy="50" r="44" stroke-dasharray="4 3" opacity="0.6" />
+            <circle cx="50" cy="50" r="36" />
+            <path d="M32 52 C32 68, 68 68, 68 52 L68 42 L32 42 Z" fill="rgba(200,169,106,0.2)" />
+            <path d="M68 45 C76 45, 76 55, 68 55" />
+            <path d="M26 70 L74 70" stroke-linecap="round" />
+            <path d="M44 34 Q42 26 46 22" stroke-linecap="round" opacity="0.8" />
+            <path d="M54 34 Q52 24 56 20" stroke-linecap="round" opacity="0.8" />
+            <circle cx="50" cy="82" r="2.5" fill="currentColor" />
+          </svg>
+        </div>
+
+        <p class="font-serif text-base sm:text-lg text-inkMuted max-w-md mx-auto leading-relaxed mb-8">
+          10 道咖啡廳情境題，測出你在這間咖啡廳裡最像哪一位《重返未來：1999》的女性角色。
+        </p>
+
+        <!-- 暱稱輸入框 -->
+        <div class="max-w-xs mx-auto mb-7 text-left">
+          <label for="player-nickname" class="block text-xs font-serif font-bold tracking-wider text-inkMuted mb-1.5">
+            你的稱呼（選填，留空為「維爾汀」）
+          </label>
+          <input
+            type="text"
+            id="player-nickname"
+            maxlength="16"
+            placeholder="例如：蘇芙比、林小姐、阿哲..."
+            class="w-full px-4 py-3 rounded-xl bg-white/80 border border-brass text-ink placeholder-inkMuted/50 focus:outline-none focus:ring-2 focus:ring-brassDark text-base"
+          />
+        </div>
+
+        <!-- 入口按鈕 -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto">
+          <button
+            onclick="startQuiz()"
+            class="btn-brass w-full sm:w-auto flex-1 px-8 py-3.5 rounded-xl font-serif font-bold text-lg tracking-wider cursor-pointer"
+          >
+            開始測驗
+          </button>
+          <button
+            onclick="navigateTo('host')"
+            class="w-full sm:w-auto flex-1 px-6 py-3.5 rounded-xl border-2 border-ink/30 text-ink font-serif font-bold text-base hover:bg-ink/5 transition-colors cursor-pointer"
+          >
+            主持人看板
+          </button>
+        </div>
+
+        <p class="text-xs text-inkMuted/75 mt-6">
+          ✦ 本測驗支援現場聚會統計：人少逐一講故事，人多聚焦全場最多類型 ✦
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 測驗流程 (單題＋進度條) ==================== -->
+    <section id="view-quiz" class="hidden">
+      <div class="parchment-card corner-ornament rounded-2xl px-5 py-7 sm:px-10 sm:py-10">
+        <!-- 進度資訊 -->
+        <div class="flex items-center justify-between text-xs sm:text-sm font-serif text-inkMuted mb-2">
+          <span id="quiz-progress-text">第 1 / 10 題</span>
+          <span id="quiz-dimension-tag" class="px-2.5 py-0.5 rounded-full bg-brass/20 text-brassDark font-bold tracking-widest">
+            E / I 維度
+          </span>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="w-full h-2.5 bg-parchmentDark rounded-full overflow-hidden border border-brass/50 mb-7">
+          <div
+            id="quiz-progress-bar"
+            class="h-full bg-gradient-to-r from-forestLight via-brassDark to-brass transition-all duration-300"
+            style="width: 10%;"
+          ></div>
+        </div>
+
+        <!-- 題目區塊 -->
+        <div id="question-container" class="animate-fade-up">
+          <h2
+            id="question-text"
+            class="font-serif text-xl sm:text-2xl font-bold text-ink leading-relaxed mb-7 min-h-[3.5rem]"
+          >
+            題目載入中...
+          </h2>
+
+          <div id="options-container" class="space-y-4">
+            <!-- 選項按鈕由 JS 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- 底部導覽 -->
+        <div class="flex items-center justify-between mt-8 pt-5 border-t border-brass/35">
+          <button
+            id="btn-prev"
+            onclick="prevQuestion()"
+            class="px-4 py-2 rounded-lg text-sm font-serif font-bold text-inkMuted hover:bg-ink/5 transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+          >
+            ← 上一題
+          </button>
+          <span class="text-xs text-inkMuted/70 font-serif">
+            請憑第一直覺選擇
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 個人結果頁 (塔羅牌感卡片) ==================== -->
+    <section id="view-result" class="hidden">
+      <div id="result-card-wrapper" class="parchment-card corner-ornament rounded-2xl px-6 py-8 sm:px-10 sm:py-11 animate-fade-up">
+        <div class="text-center">
+          <p class="text-xs sm:text-sm font-serif tracking-widest text-brassDark mb-3">
+            給 <span id="res-nickname" class="font-bold text-ink underline decoration-brass">維爾汀</span> 的咖啡廳占卜結果
+          </p>
+
+          <!-- 角色立繪插槽（載入失敗自動退回黃銅金徽章） -->
+          <div id="res-portrait-slot" class="flex justify-center mb-4"></div>
+
+          <div class="inline-block mt-1 mb-2 px-5 py-1.5 rounded-full bg-forest text-brassLight font-display font-bold text-xl sm:text-2xl tracking-[0.22em] border border-brass shadow-md">
+            <span id="res-mbti">INTJ</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl font-black text-ink mt-2">
+            <span id="res-char-name">貝麗爾</span>
+          </h2>
+          <p id="res-char-en" class="font-display text-sm tracking-[0.2em] text-brassDark mt-1 uppercase">
+            Beryl Bouanich
+          </p>
+          <p id="res-char-title" class="text-xs sm:text-sm text-inkMuted mt-2 font-serif">
+            — 布翁尼工房女主人 · 宿命論先知 —
+          </p>
+        </div>
+
+        <div class="brass-divider my-6"></div>
+
+        <!-- 一句話咖啡廳人設 -->
+        <div class="bg-forest/5 border-l-4 border-brassDark rounded-r-xl px-5 py-4 mb-5">
+          <p class="text-xs font-bold tracking-wider text-brassDark mb-1 font-serif">
+            ☕ 咖啡廳人設速寫
+          </p>
+          <p id="res-persona" class="font-serif text-base sm:text-lg text-ink leading-relaxed font-medium">
+            ...
+          </p>
+        </div>
+
+        <!-- 故事解析 -->
+        <div class="bg-white/60 border border-brass/50 rounded-xl px-5 py-4 mb-7">
+          <p class="text-xs font-bold tracking-wider text-forestLight mb-2 font-serif">
+            📖 為什麼她是這個類型？
+          </p>
+          <p id="res-story" class="text-sm sm:text-base text-ink/90 leading-relaxed">
+            ...
+          </p>
+        </div>
+
+        <p class="text-center text-xs text-inkMuted mb-5">
+          ✓ 本次結果已自動記錄至「主持人看板」的全場統計中
+        </p>
+
+        <!-- 按鈕列 -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            onclick="navigateTo('home')"
+            class="btn-brass flex-1 px-6 py-3.5 rounded-xl font-serif font-bold text-base cursor-pointer"
+          >
+            儲存並返回首頁（給下一位測）
+          </button>
+          <button
+            onclick="navigateTo('host')"
+            class="flex-1 px-6 py-3.5 rounded-xl border-2 border-forestLight text-forestLight font-serif font-bold text-base hover:bg-forestLight hover:text-parchment transition-colors cursor-pointer"
+          >
+            查看主持人看板
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 主持人看板 (控場核心) ==================== -->
+    <section id="view-host" class="hidden">
+      <div class="dark-salon-card rounded-2xl px-5 py-7 sm:px-9 sm:py-9 animate-fade-up">
+        <!-- 看板標題列 -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="font-display text-xs tracking-[0.25em] text-brass uppercase mb-1">
+              Host Dashboard · Cafe Control
+            </p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-parchment">
+              主持人看板
+            </h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2 rounded-xl bg-forestLight/80 border border-brass/50 text-center">
+              <p class="text-[11px] text-brassLight/80">累積作答人數</p>
+              <p class="font-display text-2xl font-bold text-brassLight">
+                <span id="host-total-count">0</span>
+                <span class="text-xs font-sans font-normal text-parchment/80">人</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 動態主持模式提示條 -->
+        <div id="host-mode-banner" class="rounded-xl p-4 mb-6 border transition-all">
+          <!-- 由 JS 依據人數動態切換樣式與文案 -->
+        </div>
+
+        <!-- 看板主要內容區 (依人數切換重點顯示) -->
+        <div id="host-content-area" class="space-y-5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <div class="brass-divider my-7"></div>
+
+        <!-- 主持人工具列 -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2.5">
+            <button
+              onclick="addSampleRecord()"
+              class="btn-outline-brass px-4 py-2 rounded-lg text-xs sm:text-sm font-serif cursor-pointer"
+            >
+              + 新增 1 筆測試樣本
+            </button>
+            <button
+              onclick="openClearModal()"
+              class="px-4 py-2 rounded-lg text-xs sm:text-sm font-serif border border-red-400/50 text-red-300 hover:bg-red-900/30 transition-colors cursor-pointer"
+            >
+              清空全場紀錄
+            </button>
+          </div>
+          <button
+            onclick="navigateTo('home')"
+            class="btn-brass px-5 py-2 rounded-lg text-xs sm:text-sm font-serif font-bold cursor-pointer"
+          >
+            回到首頁繼續測
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 自訂確認清空彈窗 (取代 confirm) -->
+  <div
+    id="confirm-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm px-4"
+  >
+    <div class="parchment-card rounded-2xl max-w-sm w-full p-6 text-center animate-fade-up">
+      <h3 class="font-serif text-xl font-bold text-ink mb-2">確定要清空全場紀錄？</h3>
+      <p class="text-sm text-inkMuted mb-6 leading-relaxed">
+        這將會移除目前咖啡廳內所有人的測驗結果，動作無法復原。
+      </p>
+      <div class="flex gap-3">
+        <button
+          onclick="closeClearModal()"
+          class="flex-1 py-2.5 rounded-xl border border-ink/30 text-ink font-serif font-bold text-sm hover:bg-ink/5 cursor-pointer"
+        >
+          取消
+        </button>
+        <button
+          onclick="confirmClearRecords()"
+          class="flex-1 py-2.5 rounded-xl bg-red-800 text-parchment font-serif font-bold text-sm hover:bg-red-700 cursor-pointer"
+        >
+          確定清空
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-forest text-brassLight border border-brass shadow-xl text-sm font-serif"
+  >
+  </div>
+
+  <script>
+    /* =====================================================================
+     * 2. 16 型完整女性角色對照表（全員六星陣容）
+     * ===================================================================== */
+    const CHARACTERS = {
+      INTJ: {
+        name: '貝麗爾',
+        en: 'Beryl Bouanich',
+        title: '布翁尼工房女主人 · 宿命論先知',
+        persona: '還沒開口就彷彿看穿整桌結局，只是微笑著端起咖啡看大家怎麼演的占卜師。',
+        story: '對貝麗爾而言，別人的未來早已像記憶般躺在腦海裡，因此她總帶著幾分對既定命運的漠然與抽離。但她依然喜歡停留在「水流交匯處」，期待著哪一天能遇見連自己都看不透的變數。',
+      },
+      INTP: {
+        name: '北方哨歌',
+        en: 'Windsong',
+        title: '維也納學者 · 魔精線學創始人',
+        persona: '一講到冷門理論就忘記咖啡涼掉、總在餐巾紙上畫滿草圖的執著學者。',
+        story: '哪怕不被主流學界看好，她依然抱著測繪儀與筆記在風雪中驗證「魔精線學」。那股對真理純粹到近乎固執的熱情，讓她在安靜的角落裡也能閃閃發光。',
+      },
+      ENTJ: {
+        name: '洛倫茲蝴蝶',
+        en: 'Lorentz Butterfly',
+        title: '雙面觀察者 · 混沌理論',
+        persona: '不太在乎菜單上寫了什麼，反而盯著隔壁桌爭執會怎麼演變，最後丟一句評論就走的觀察者。',
+        story: '表面是拉普拉斯的暴雨觀測員，暗地裡卻是把變數與人性當成實驗樣本的雙面學者；比起安穩的標準答案，她更迷戀理論崩塌瞬間的混沌軌跡。',
+      },
+      ENTP: {
+        name: '冷周六',
+        en: 'Hissabeth',
+        title: '拉普拉斯研究員 · 蛇群集體意識',
+        persona: '腦內同時跑著好幾條串流對話，卻還能精準管帳、催大家睡覺並用科學拆解怪奇現象。',
+        story: '冷周六與八條蛇身共享集體意識，在拉普拉斯科算中心用理性與資訊處理能力駕馭混亂。她把看似神祕的傳說當作可驗證的系統，既像團隊管理大師，也愛在思辨中試探邊界。',
+      },
+      INFJ: {
+        name: '牙仙',
+        en: 'Tooth Fairy',
+        title: '牙科醫官',
+        persona: '微笑禮貌得體，總能安靜看穿你沒說出口的疲憊與小祕密。',
+        story: '牙仙看似距離感剛好，實則對每個人的脆弱與痛楚都極度敏銳。她把善意收斂在專業與冷靜的外表下，安靜地替人修補創傷，是最可靠也最溫柔的守護者。',
+      },
+      INFP: {
+        name: '伊索爾德',
+        en: 'Isolde',
+        title: '維也納歌劇女伶 · 靈媒',
+        persona: '輕聲細語像在念一首哀傷的詩，眼神裡裝著整座維也納歌劇院的餘韻。',
+        story: '出身貴族卻被壓抑的禮教與靈媒天賦困住，她把所有渴望、恐懼與孤獨都化進詠嘆調裡。那份纖細卻濃烈的情感張力，讓她像一朵在陰影中靜靜燃燒的玫瑰。',
+      },
+      ENFJ: {
+        name: '維拉',
+        en: 'Vila',
+        title: '溫和教師 · 魯薩爾卡守護者',
+        persona: '像會主動替大家添溫水的班導師，溫柔又有條理地把所有不安都安撫下來。',
+        story: '作為一名熱心又堅定的教師，維拉始終相信理解與教育能打破偏見。她願意站在最前面替孩子與弱者撐起一片天空，是聚會裡最令人安心的燈塔。',
+      },
+      ENFP: {
+        name: '蘇芙比',
+        en: 'Sotheby',
+        title: '淑女鍊金術師',
+        persona: '好奇心滿格、情緒直接，很容易把全桌帶歪到新話題。',
+        story: '蘇芙比就像 ENFP 的太陽：她總是第一個主動遞出善意、對新奇事物充滿熱情，哪怕有時候好心辦了點小烏龍，那份毫無保留的真誠也能讓整間咖啡廳暖起來。',
+      },
+      ISTJ: {
+        name: '告死鳥',
+        en: 'Corvus',
+        title: '黎明號列車長 · 縫補者',
+        persona: '坐在門口維持秩序的冷面鎮店保鑣，卻會在看到你外套勾破時默默遞上針線包。',
+        story: '外表雖然像縫合怪般頗具壓迫感，她卻駕駛著「多瑙黎明號」默默護送戰區受難者平安到站。在搖晃的車廂裡，她總能用筆直的針腳安靜地縫補人心與裂縫。',
+      },
+      ISFJ: {
+        name: '瑪麗安娜',
+        en: 'Sentinel',
+        title: '重承諾 · 溫柔守護與扛下代價',
+        persona: '安靜點了最簡單的咖啡、卻把身邊每個人的狀態與退路都默默記在心裡的人。',
+        story: '曾懷抱成為服裝設計師的夢想，卻在戰火與時代巨變下放下卷尺拿起步槍；耳邊彷彿仍留著珍視之人的低語，在克制平靜的外表下藏著極深的依戀與守護執念。',
+      },
+      ESTJ: {
+        name: '露西',
+        en: 'Lucy',
+        title: '科技進步 · 實用主義與冷靜掌舵',
+        persona: '把混亂桌況瞬間排好秩序、默默注意插座位置與電量的人。',
+        story: '從蒸汽機一路走向電力時代的意識覺醒者，在暴雨混亂中以極高效率接手拉普拉斯科算中心；雖然講究流程與結果，偶爾會為了研究人類幽默感而冷場，展現出機器般的可愛反差。',
+      },
+      ESFJ: {
+        name: '瑪爾紗',
+        en: 'Marsha Rosenhart',
+        title: '白衣騎士 · 戰地醫護與守護者',
+        persona: '明明自己累到快睡著，還是主動幫大家拿紙巾、倒溫水，把別人的痛苦默默扛進心裡的人。',
+        story: '曾懷抱騎士榮耀踏上現代戰場，在看清戰爭殘酷後放下長劍、改以戰地醫生的身分守護傷患。她能替他人承受痛楚，卻把疲憊與止痛藥留給自己，是聚會裡最有溫度的支柱。',
+      },
+      ISTP: {
+        name: '阿爾古斯',
+        en: 'Argus',
+        title: '賞金獵人 · 直覺追蹤者',
+        persona: '安靜靠在吧台邊喝黑咖啡，一雙銳利眼睛卻早就把全場細節與出入口掃過一遍。',
+        story: '阿爾古斯習慣獨來獨往，靠著過人的觀察力與俐落身手追蹤真相。她不愛多餘的寒暄，卻總在最關鍵的時刻冷靜出手，用最直接的方式解決麻煩。',
+      },
+      ISFP: {
+        name: '藍手帕',
+        en: 'Blue Handkerchief',
+        title: '劇場女伶 · 內斂觀察者',
+        persona: '坐在靠窗角落、手邊折著方正手帕，聽大家聊八卦不搶話，只在關鍵時刻用一句像台詞般的評論收尾。',
+        story: '藍手帕帶著劇場與布幕交織出的疏離美感，習慣把情緒折疊進絲帕裡。她不靠喧嘩爭取存在，卻在真正觸及記憶與底線時展現出驚人的韌性與戲劇張力。',
+      },
+      ESTP: {
+        name: '星銻',
+        en: 'Regulus',
+        title: '海盜電台 DJ · 搖滾派',
+        persona: '一推開門就自帶搖滾 BGM，點餐像在主持現場廣播一樣充滿即興活力。',
+        story: '自由奔放、熱愛音樂與冒險的海盜船長！她對無聊的規矩嗤之以鼻，總能憑藉驚人的臨場反應化險為夷，是整間咖啡廳裡最難被忽視的氣氛製造機。',
+      },
+      ESFP: {
+        name: '諾蒂卡',
+        en: 'Nautika',
+        title: '極地探險家 · 溫柔守護者',
+        persona: '背著像要去南極的大背包熱情招呼全桌，一轉身卻差點掃翻隔壁桌咖啡杯的笨拙溫柔派。',
+        story: '承襲探險家血脈的她，歷經南極冰原的絕境與創傷後，仍在團隊危難時選擇獨自獻身開路。化為半人半獸的新生形態後，她依然保持著開朗好奇與極度熱心的天性，只是在屋裡偶爾會忘記自己的尾巴而撞倒東西。',
+      },
+    };
+
+    /* =====================================================================
+     * 角色立繪插槽產生器（讀取 assets/${type}.png，失敗退回黃銅金徽章）
+     * ===================================================================== */
+    function renderPortraitHtml(mbti, sizeClass = 'w-28 h-28', textSizeClass = 'text-xl') {
+      const charData = CHARACTERS[mbti];
+      const initial = charData ? charData.name.charAt(0) : mbti.charAt(0);
+      return `
+        <div class="relative ${sizeClass} rounded-full overflow-hidden border-2 border-brass shadow-lg bg-gradient-to-br from-forest to-walnut flex items-center justify-center flex-shrink-0">
+          <img
+            src="assets/${mbti}.png"
+            alt="${charData ? escapeHtml(charData.name) : mbti}"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+          />
+          <div class="hidden absolute inset-0 flex-col items-center justify-center text-brassLight bg-gradient-to-br from-forest via-forestLight to-walnut">
+            <span class="font-serif font-black ${textSizeClass} leading-none">${escapeHtml(initial)}</span>
+            <span class="font-display text-[10px] tracking-widest opacity-85 mt-1">${mbti}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+     * 3. 測驗題目、狀態與 LocalStorage 讀寫
+     * ===================================================================== */
+    const STORAGE_KEY = 'r1999_cafe_mbti_records_v1';
+
+    const QUESTIONS = [
+      {
+        dimLabel: 'E / I 維度',
+        text: '推開這間咖啡廳的木門，你最先會選哪個位置坐下？',
+        options: [
+          { label: '靠近吧台或中央長桌，能聽見大家聊天、順便認識新朋友', value: 'E' },
+          { label: '靠牆角的雙人座或窗邊，能安靜觀察全場又不被打擾', value: 'I' },
+        ],
+      },
+      {
+        dimLabel: 'E / I 維度',
+        text: '聚會進行到一半，桌上突然冷場了 10 秒鐘，你的第一反應是？',
+        options: [
+          { label: '自然丟出一個新話題或笑話，把氣氛重新帶熱', value: 'E' },
+          { label: '趁這個空檔喝口咖啡、享受安靜，等別人先開口', value: 'I' },
+        ],
+      },
+      {
+        dimLabel: 'S / N 維度',
+        text: '拿到手寫咖啡菜單時，哪一種品項最容易吸引你？',
+        options: [
+          { label: '寫清楚烘焙度、產區與風味的招牌手沖或經典拿鐵', value: 'S' },
+          { label: '名字很神秘、例如「暴雨前夕的微光」的當季限定特調', value: 'N' },
+        ],
+      },
+      {
+        dimLabel: 'S / N 維度',
+        text: '隔壁桌正在講一個精彩的故事，你通常會記住哪一部分？',
+        options: [
+          { label: '事情發生的具體細節、時間點跟誰說了什麼', value: 'S' },
+          { label: '這件事背後的隱喻、反轉，或聯想到完全不同的東西', value: 'N' },
+        ],
+      },
+      {
+        dimLabel: 'T / F 維度',
+        text: '朋友來找你抱怨工作／學業很崩潰，你會先怎麼回應？',
+        options: [
+          { label: '幫他釐清問題出在哪，快速列出幾個可行的解決方案', value: 'T' },
+          { label: '先陪他一起吐槽、照顧情緒，讓他感覺被理解', value: 'F' },
+        ],
+      },
+      {
+        dimLabel: 'T / F 維度',
+        text: '店員不小心把你們這桌的甜點送錯了，你內心更傾向？',
+        options: [
+          { label: '直接且清楚地請對方核對點單並更換成正確品項', value: 'T' },
+          { label: '想著對方可能也很忙，只要不算太討厭就默默吃掉算了', value: 'F' },
+        ],
+      },
+      {
+        dimLabel: 'J / P 維度',
+        text: '在出發來這間咖啡廳聚會之前，你通常是怎麼準備的？',
+        options: [
+          { label: '早就查好交通路線、營業時間，甚至先看過菜單了', value: 'J' },
+          { label: '大概知道地址就出發，喝什麼到現場再看心情決定', value: 'P' },
+        ],
+      },
+      {
+        dimLabel: 'J / P 維度',
+        text: '如果等一下的聚會行程突然被延誤了半小時，你的感覺是？',
+        options: [
+          { label: '有點小焦慮，腦中立刻開始重算後面的時間表', value: 'J' },
+          { label: '完全沒關係，剛好順便在附近逛逛或發個呆', value: 'P' },
+        ],
+      },
+      {
+        dimLabel: 'E / I 維度',
+        text: '這場咖啡廳聚會結束後，你的「社交電量」通常是？',
+        options: [
+          { label: '越聊越亢奮，感覺又被充飽電了，還想續攤！', value: 'E' },
+          { label: '今天很開心，但回家路上非常需要戴耳機靜一靜', value: 'I' },
+        ],
+      },
+      {
+        dimLabel: 'T / F 維度',
+        text: '要投票決定全桌最後要合點哪一塊蛋糕時，你的標準是？',
+        options: [
+          { label: '看哪一款CP值最高、口味最大眾不容易踩雷', value: 'T' },
+          { label: '看哪一款大家看起來最想吃，或順著最想吃的那個人的意', value: 'F' },
+        ],
+      },
+    ];
+
+    let currentNickname = '維爾汀';
+    let currentStep = 0;
+    let answers = [];
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      updateHeaderBadge();
+    }
+
+    function updateHeaderBadge() {
+      const count = loadRecords().length;
+      document.getElementById('header-count-badge').textContent = count;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    /* =====================================================================
+     * 4. 頁面切換
+     * ===================================================================== */
+    function navigateTo(view) {
+      ['home', 'quiz', 'result', 'host'].forEach((id) => {
+        document.getElementById(`view-${id}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (view === 'host') {
+        renderHostDashboard();
+      }
+      updateHeaderBadge();
+    }
+
+    /* =====================================================================
+     * 5. 測驗邏輯
+     * ===================================================================== */
+    function startQuiz() {
+      const input = document.getElementById('player-nickname').value.trim();
+      currentNickname = input || '維爾汀';
+      currentStep = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      navigateTo('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentStep];
+      const total = QUESTIONS.length;
+
+      document.getElementById('quiz-progress-text').textContent = `第 ${currentStep + 1} / ${total} 題`;
+      document.getElementById('quiz-dimension-tag').textContent = q.dimLabel;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentStep + 1) / total) * 100}%`;
+      document.getElementById('btn-prev').disabled = currentStep === 0;
+
+      const container = document.getElementById('question-container');
+      container.classList.remove('animate-fade-up');
+      void container.offsetWidth; // 觸發重繪以重播動畫
+      container.classList.add('animate-fade-up');
+
+      document.getElementById('question-text').textContent = q.text;
+
+      const optionsEl = document.getElementById('options-container');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = answers[currentStep] === opt.value;
+        const btn = document.createElement('button');
+        btn.className = `option-card w-full text-left px-5 py-4 rounded-xl flex items-start gap-3.5 cursor-pointer ${
+          isSelected ? 'selected' : ''
+        }`;
+        btn.onclick = () => selectOption(opt.value);
+        btn.innerHTML = `
+          <span class="flex-shrink-0 w-7 h-7 rounded-full border border-current flex items-center justify-center font-display text-sm font-bold mt-0.5">
+            ${idx === 0 ? 'A' : 'B'}
+          </span>
+          <span class="font-serif text-base sm:text-lg leading-snug">${opt.label}</span>
+        `;
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(val) {
+      answers[currentStep] = val;
+      if (currentStep < QUESTIONS.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      }
+    }
+
+    function calculateMBTI() {
+      const counts = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+      answers.forEach((ans) => {
+        if (ans) counts[ans]++;
+      });
+      // 若平手 (如 S/N 1:1 或 J/P 1:1)，預設取後者或以常見情境平衡
+      const e_i = counts.E >= counts.I ? 'E' : 'I';
+      const s_n = counts.S > counts.N ? 'S' : 'N';
+      const t_f = counts.T >= counts.F ? 'T' : 'F';
+      const j_p = counts.J > counts.P ? 'J' : 'P';
+      return `${e_i}${s_n}${t_f}${j_p}`;
+    }
+
+    function finishQuiz() {
+      const mbti = calculateMBTI();
+      const charData = CHARACTERS[mbti];
+
+      // 儲存至全場紀錄
+      const records = loadRecords();
+      records.push({
+        id: Date.now(),
+        nickname: currentNickname,
+        mbti,
+        timestamp: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }),
+      });
+      saveRecords(records);
+
+      // 填入結果頁
+      document.getElementById('res-nickname').textContent = currentNickname;
+      document.getElementById('res-portrait-slot').innerHTML = renderPortraitHtml(mbti, 'w-32 h-32', 'text-3xl');
+      document.getElementById('res-mbti').textContent = mbti;
+      document.getElementById('res-char-name').textContent = charData.name;
+      document.getElementById('res-char-en').textContent = charData.en;
+      document.getElementById('res-char-title').textContent = `— ${charData.title} —`;
+      document.getElementById('res-persona').textContent = charData.persona;
+      document.getElementById('res-story').textContent = charData.story;
+
+      // 清空首頁暱稱輸入框方便下一位測
+      document.getElementById('player-nickname').value = '';
+
+      navigateTo('result');
+    }
+
+    /* =====================================================================
+     * 6. 主持人看板（人少故事模式 vs 人多眾數模式）
+     * ===================================================================== */
+    function renderHostDashboard() {
+      const records = loadRecords();
+      const total = records.length;
+      document.getElementById('host-total-count').textContent = total;
+
+      const banner = document.getElementById('host-mode-banner');
+      const content = document.getElementById('host-content-area');
+
+      if (total === 0) {
+        banner.className = 'rounded-xl p-4 mb-6 border border-brass/40 bg-forestLight/40 text-parchment/85';
+        banner.innerHTML = `
+          <p class="font-serif font-bold text-brassLight mb-1">尚未有玩家完成測驗</p>
+          <p class="text-xs sm:text-sm opacity-85">請讓第一位朋友開始測驗，或點擊下方「新增 1 筆測試樣本」預覽人少／人多切換效果。</p>
+        `;
+        content.innerHTML = '';
+        return;
+      }
+
+      const isSmallGroup = total <= 5;
+
+      if (isSmallGroup) {
+        // ---- 人少模式 (≤ 5 人)：逐一故事解說 ----
+        banner.className = 'rounded-xl p-4 mb-6 border-2 border-emerald-400/70 bg-emerald-950/60 text-parchment';
+        banner.innerHTML = `
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded bg-emerald-400 text-walnut text-xs font-bold">目前模式</span>
+            <p class="font-serif font-bold text-lg text-emerald-300">人少模式 · 逐一故事解說（≤ 5 人）</p>
+          </div>
+          <p class="text-xs sm:text-sm text-parchment/85">
+            已為你展開每位客人的對應角色與「為什麼她是這型」的故事解析，直接照著念就能開啟深聊！
+          </p>
+        `;
+
+        content.innerHTML = records
+          .map((rec, idx) => {
+            const c = CHARACTERS[rec.mbti];
+            return `
+              <div class="parchment-card rounded-xl p-5 text-ink">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                  <div class="flex items-center gap-3">
+                    ${renderPortraitHtml(rec.mbti, 'w-14 h-14', 'text-lg')}
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-forest text-brassLight font-display text-[11px] font-bold flex items-center justify-center">
+                          ${idx + 1}
+                        </span>
+                        <span class="font-serif font-bold text-lg">${escapeHtml(rec.nickname)}</span>
+                      </div>
+                      <p class="text-xs text-inkMuted font-serif mt-0.5">${c.name} · ${c.en}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-0.5 rounded-full bg-forest text-brassLight font-display font-bold text-sm tracking-wider">
+                      ${rec.mbti}
+                    </span>
+                  </div>
+                </div>
+                <p class="text-xs text-brassDark font-serif font-bold mb-1">「${c.persona}」</p>
+                <p class="text-sm text-ink/90 leading-relaxed">${c.story}</p>
+              </div>
+            `;
+          })
+          .join('');
+      } else {
+        // ---- 人多模式 (≥ 6 人)：眾數聚焦統計 ----
+        const counts = {};
+        records.forEach((r) => {
+          counts[r.mbti] = (counts[r.mbti] || 0) + 1;
+        });
+
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const maxCount = sorted[0][1];
+        const topTypes = sorted.filter(([, cnt]) => cnt === maxCount);
+
+        banner.className = 'rounded-xl p-4 mb-6 border-2 border-brass bg-amber-950/50 text-parchment';
+        banner.innerHTML = `
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded bg-brass text-walnut text-xs font-bold">目前模式</span>
+            <p class="font-serif font-bold text-lg text-brassLight">人多模式 · 眾數聚焦統計（≥ 6 人）</p>
+          </div>
+          <p class="text-xs sm:text-sm text-parchment/85">
+            全場已達 ${total} 人！建議先針對<strong>出現最多的角色類型</strong>做集體分享，下方名單可隨時點擊展開。
+          </p>
+        `;
+
+        // 冠軍類型卡片
+        const topCardsHtml = topTypes
+          .map(([mbti, cnt]) => {
+            const c = CHARACTERS[mbti];
+            const pct = Math.round((cnt / total) * 100);
+            return `
+              <div class="parchment-card rounded-xl p-5 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-bold tracking-widest text-brassDark uppercase">✦ 全場最多類型（${cnt} 人 · ${pct}%）</span>
+                  <span class="px-3 py-0.5 rounded-full bg-forest text-brassLight font-display font-bold text-sm tracking-widest">
+                    ${mbti}
+                  </span>
+                </div>
+                <div class="flex items-center gap-4 mb-3">
+                  ${renderPortraitHtml(mbti, 'w-16 h-16', 'text-xl')}
+                  <div>
+                    <h3 class="font-serif text-2xl font-black text-ink">
+                      ${c.name} <span class="text-sm font-display font-normal text-brassDark">${c.en}</span>
+                    </h3>
+                    <p class="text-xs text-inkMuted font-serif">${c.title}</p>
+                  </div>
+                </div>
+                <p class="text-sm font-serif text-forestLight font-bold mb-2">「${c.persona}」</p>
+                <p class="text-sm text-ink/90 leading-relaxed">${c.story}</p>
+              </div>
+            `;
+          })
+          .join('');
+
+        // 長條圖統計
+        const barsHtml = sorted
+          .map(([mbti, cnt]) => {
+            const c = CHARACTERS[mbti];
+            const pct = Math.round((cnt / total) * 100);
+            const isTop = cnt === maxCount;
+            return `
+              <div class="mb-3 last:mb-0">
+                <div class="flex items-center justify-between text-xs sm:text-sm mb-1">
+                  <span class="font-serif ${isTop ? 'text-brassLight font-bold' : 'text-parchment/85'}">
+                    ${mbti} · ${c.name}
+                  </span>
+                  <span class="text-brassLight font-bold">${cnt} 人 (${pct}%)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-black/40 overflow-hidden border border-brass/25">
+                  <div
+                    class="h-full rounded-full ${isTop ? 'bg-gradient-to-r from-brassDark to-brassLight' : 'bg-forestLight'}"
+                    style="width: ${pct}%;"
+                  ></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        // 可折疊的個別名單
+        const listItemsHtml = records
+          .map((rec, idx) => {
+            const c = CHARACTERS[rec.mbti];
+            return `
+              <details class="bg-forestLight/40 border border-brass/30 rounded-xl px-4 py-3 text-parchment">
+                <summary class="cursor-pointer flex items-center justify-between font-serif text-sm">
+                  <span>${idx + 1}. ${escapeHtml(rec.nickname)}</span>
+                  <span class="text-brassLight font-bold">${rec.mbti} · ${c.name}</span>
+                </summary>
+                <p class="text-xs text-parchment/80 mt-2 pt-2 border-t border-brass/20 leading-relaxed">
+                  ${c.story}
+                </p>
+              </details>
+            `;
+          })
+          .join('');
+
+        content.innerHTML = `
+          <div>${topCardsHtml}</div>
+          <div class="bg-black/25 border border-brass/35 rounded-xl p-5">
+            <p class="font-serif font-bold text-brassLight text-sm mb-3 tracking-wider">📊 全場類型分布</p>
+            ${barsHtml}
+          </div>
+          <div class="pt-2">
+            <p class="font-serif font-bold text-brassLight/90 text-sm mb-2.5">📋 個別名單（點擊可展開角色故事）</p>
+            <div class="space-y-2">${listItemsHtml}</div>
+          </div>
+        `;
+      }
+    }
+
+    function addSampleRecord() {
+      const sampleNames = ['艾蜜莉', '林同學', '陳小姐', '小周', '阿凱', 'Mina', '茶茶', 'Kiro', '安妮', '子軒'];
+      const keys = Object.keys(CHARACTERS);
+      const randomName = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+      const randomMbti = keys[Math.floor(Math.random() * keys.length)];
+
+      const records = loadRecords();
+      records.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        nickname: `${randomName}(測試)`,
+        mbti: randomMbti,
+        timestamp: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }),
+      });
+      saveRecords(records);
+      renderHostDashboard();
+      showToast(`已新增測試樣本：${randomMbti} ${CHARACTERS[randomMbti].name}`);
+    }
+
+    function openClearModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeClearModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmClearRecords() {
+      saveRecords([]);
+      closeClearModal();
+      renderHostDashboard();
+      showToast('已清空所有測驗紀錄');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      }[m]));
+    }
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderBadge();
+    });
+  </script>
+</body>
+</html>
